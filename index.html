@@ -4,254 +4,396 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101b35">
-  <title>PMC Central Command Centre</title>
-  <style>
-    :root {
-      --navy: #101b35;
-      --navy-light: #1b2b4c;
-      --gold: #d7b45a;
-      --white: #ffffff;
-      --muted: #aebbd0;
-      --background: #f2f4f8;
-      --border: #e1e5ed;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--background);
-      color: #17233b;
-    }
-
-    header {
-      background: var(--navy);
-      color: var(--white);
-      padding: 22px 5%;
-      border-bottom: 4px solid var(--gold);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .emblem {
-      width: 58px;
-      height: 58px;
-      border: 2px solid var(--gold);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: var(--gold);
-      font-size: 24px;
-      font-weight: bold;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(20px, 4vw, 30px);
-      letter-spacing: 1px;
-    }
-
-    .subtitle {
-      color: var(--gold);
-      margin: 6px 0 0;
-      font-size: 13px;
-    }
-
-    .welcome {
-      background: var(--navy-light);
-      color: white;
-      padding: 30px 5%;
-    }
-
-    .welcome h2 {
-      margin: 0 0 10px;
-      font-size: 25px;
-    }
-
-    .welcome p {
-      margin: 5px 0;
-      color: var(--muted);
-    }
-
-    main {
-      width: 90%;
-      max-width: 1200px;
-      margin: 30px auto;
-    }
-
-    .section-heading {
-      color: var(--navy);
-      border-left: 4px solid var(--gold);
-      padding-left: 12px;
-      margin-bottom: 20px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
-
-    .module {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px;
-      min-height: 145px;
-      box-shadow: 0 3px 12px rgba(16, 27, 53, 0.05);
-    }
-
-    .module .symbol {
-      color: #a47c24;
-      font-size: 25px;
-      margin-bottom: 12px;
-    }
-
-    .module h3 {
-      color: var(--navy);
-      margin: 0 0 8px;
-      font-size: 17px;
-    }
-
-    .module p {
-      color: #657187;
-      font-size: 13px;
-      line-height: 1.5;
-      margin: 0;
-    }
-
-    .status {
-      margin-top: 28px;
-      padding: 20px;
-      background: white;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .status strong { color: var(--navy); }
-
-    .status p {
-      color: #657187;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    footer {
-      margin-top: 40px;
-      background: var(--navy);
-      color: var(--muted);
-      text-align: center;
-      padding: 22px 10px;
-      font-size: 12px;
-    }
-
-    footer span { color: var(--gold); }
-
-    @media (max-width: 600px) {
-      header { padding: 18px 5%; }
-      .welcome { padding: 25px 5%; }
-      main { width: 92%; }
-    }
-  </style>
+  <meta name="description" content="Pentecostal Missionary Church Central Command Centre">
+  <title>PMC Central Command Centre V1.0</title>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 
-  <header>
-    <div class="brand">
-      <div class="emblem">PMC</div>
+<!-- LOGIN INTERFACE -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-panel">
+    <div class="pmc-emblem">PMC</div>
+    <h1>PMC CENTRAL COMMAND CENTRE</h1>
+    <p>Together in Faith, Service and Mission</p>
+
+    <form id="loginForm">
+      <label>Email Address</label>
+      <input type="email" id="loginEmail"
+        autocomplete="username" required>
+
+      <label>Password</label>
+      <input type="password" id="loginPassword"
+        autocomplete="current-password" required>
+
+      <button type="submit">SECURE LOGIN</button>
+      <p id="loginError" role="alert"></p>
+    </form>
+
+    <small>Pentecostal Missionary Church</small>
+    <small>Headquarters: Kibaha, Pwani, Tanzania</small>
+  </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="application" class="application hidden">
+
+  <!-- MOBILE OVERLAY -->
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="sidebar">
+
+    <div class="sidebar-brand">
+      <div class="pmc-emblem small">PMC</div>
       <div>
-        <h1>PMC CENTRAL COMMAND CENTRE</h1>
-        <p class="subtitle">Together in Faith, Service and Mission</p>
+        <strong>PMC COMMAND</strong>
+        <small>CENTRAL COMMAND CENTRE</small>
       </div>
     </div>
-  </header>
 
-  <section class="welcome">
-    <h2>Church Administration & Mission Management</h2>
-    <p>Pentecostal Missionary Church</p>
-    <p>Headquarters: Kibaha, Pwani, Tanzania</p>
-  </section>
+    <nav id="mainNavigation">
 
-  <main>
-    <h2 class="section-heading">Command Centre Modules</h2>
+      <div class="nav-heading">EXECUTIVE COMMAND</div>
 
-    <div class="grid">
-      <article class="module">
-        <div class="symbol">✝</div>
-        <h3>Church Leadership</h3>
-        <p>Leadership structure, offices and administrative coordination.</p>
-      </article>
+      <button class="nav-link active" data-module="dashboard">
+        ▦ <span>Executive Dashboard</span>
+      </button>
 
-      <article class="module">
-        <div class="symbol">◎</div>
-        <h3>Church Membership</h3>
-        <p>Member registration, records and membership administration.</p>
-      </article>
+      <button class="nav-link" data-module="global">
+        ◇ <span>PMC Global & HQDTS</span>
+      </button>
 
-      <article class="module">
-        <div class="symbol">⌂</div>
-        <h3>Church Branches</h3>
-        <p>Branch directory, locations and organisational oversight.</p>
-      </article>
+      <button class="nav-link" data-module="organization">
+        ◇ <span>Organization Structure</span>
+      </button>
 
-      <article class="module">
-        <div class="symbol">▣</div>
-        <h3>Departments</h3>
-        <p>Ministries, departments and service coordination.</p>
-      </article>
+      <button class="nav-link" data-module="leadership">
+        ◇ <span>Leadership & Assignments</span>
+      </button>
 
-      <article class="module">
-        <div class="symbol">◷</div>
-        <h3>Events & Programmes</h3>
-        <p>Church events, activities, schedules and mission programmes.</p>
-      </article>
+      <div class="nav-heading">PEOPLE & CONGREGATIONS</div>
 
-      <article class="module">
-        <div class="symbol">▤</div>
-        <h3>Finance & Resources</h3>
-        <p>Financial administration and resource management.</p>
-      </article>
+      <button class="nav-link" data-module="members">
+        ◇ <span>Members Enrolment</span>
+      </button>
 
-      <article class="module">
-        <div class="symbol">⌘</div>
-        <h3>Reports & Analytics</h3>
-        <p>Organisational reporting and operational performance.</p>
-      </article>
+      <button class="nav-link" data-module="families">
+        ◇ <span>Families & Households</span>
+      </button>
 
-      <article class="module">
-        <div class="symbol">⚙</div>
-        <h3>System Administration</h3>
-        <p>User access, roles, permissions and system configuration.</p>
-      </article>
+      <button class="nav-link" data-module="transfers">
+        ◇ <span>Member Transfers</span>
+      </button>
 
-      <article class="module">
-        <div class="symbol">◈</div>
-        <h3>Audit & Accountability</h3>
-        <p>Activity records, accountability and administrative oversight.</p>
-      </article>
+      <button class="nav-link" data-module="ministries">
+        ◇ <span>Ministries & Teams</span>
+      </button>
+
+      <button class="nav-link" data-module="attendance">
+        ◇ <span>Attendance Centre</span>
+      </button>
+
+      <div class="nav-heading">SPIRITUAL MILESTONES & MARRIAGE</div>
+
+      <button class="nav-link" data-module="baptism">
+        ◇ <span>Baptism by Immersion</span>
+      </button>
+
+      <button class="nav-link" data-module="child-presentation">
+        ◇ <span>Child Presentation</span>
+      </button>
+
+      <button class="nav-link" data-module="marriage">
+        ◇ <span>Marriage Records</span>
+      </button>
+
+      <button class="nav-link" data-module="milestones">
+        ◇ <span>Other Spiritual Milestones</span>
+      </button>
+
+      <div class="nav-heading">FINANCE & STEWARDSHIP</div>
+
+      <button class="nav-link" data-module="finance">
+        ◇ <span>Church Finance</span>
+      </button>
+
+      <button class="nav-link" data-module="donations">
+        ◇ <span>Donations Management</span>
+      </button>
+
+      <button class="nav-link" data-module="partnerships">
+        ◇ <span>International Partnerships</span>
+      </button>
+
+      <button class="nav-link" data-module="pledges">
+        ◇ <span>Pledges & Contributions</span>
+      </button>
+
+      <button class="nav-link" data-module="expenditure">
+        ◇ <span>Expenditure Management</span>
+      </button>
+
+      <div class="nav-heading">PROJECTS & RESOURCES</div>
+
+      <button class="nav-link" data-module="container-project">
+        ◇ <span>Container Book Project</span>
+      </button>
+
+      <button class="nav-link" data-module="shipments">
+        ◇ <span>Container Shipments</span>
+      </button>
+
+      <button class="nav-link" data-module="book-centre">
+        ◇ <span>PMC Book Centre</span>
+      </button>
+
+      <button class="nav-link" data-module="catalogue">
+        ◇ <span>Book Catalogue</span>
+      </button>
+
+      <button class="nav-link" data-module="inventory">
+        ◇ <span>Inventory Management</span>
+      </button>
+
+      <button class="nav-link" data-module="distribution">
+        ◇ <span>Book Distribution</span>
+      </button>
+
+      <div class="nav-heading">EVANGELISM & MISSION</div>
+
+      <button class="nav-link" data-module="evangelism">
+        ◇ <span>Evangelism</span>
+      </button>
+
+      <button class="nav-link" data-module="outreach">
+        ◇ <span>Outreach Programmes</span>
+      </button>
+
+      <button class="nav-link" data-module="mission-teams">
+        ◇ <span>Mission Teams</span>
+      </button>
+
+      <button class="nav-link" data-module="mission-reports">
+        ◇ <span>Mission Reports</span>
+      </button>
+
+      <div class="nav-heading">REPORTS & GOVERNANCE</div>
+
+      <button class="nav-link" data-module="reports">
+        ◇ <span>Reports & Analytics</span>
+      </button>
+
+      <button class="nav-link" data-module="accountability">
+        ◇ <span>Accountability & Audit</span>
+      </button>
+
+      <button class="nav-link admin-only" data-module="users">
+        ◇ <span>User Administration</span>
+      </button>
+
+      <button class="nav-link admin-only" data-module="permissions">
+        ◇ <span>Roles & Permissions</span>
+      </button>
+
+      <button class="nav-link admin-only" data-module="settings">
+        ◇ <span>System Settings</span>
+      </button>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <strong>PENTECOSTAL MISSIONARY CHURCH</strong>
+      <small>Kibaha, Pwani, Tanzania</small>
+      <small>PMC COMMAND CENTRE V1.0</small>
     </div>
 
-    <section class="status">
-      <strong>Platform Development Status</strong>
-      <p>
-        PMC Central Command Centre V1.0 is being established.
-        This is the initial dashboard interface. Operational modules,
-        authentication, database connections and permissions will be
-        developed in subsequent stages.
-      </p>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="main-workspace">
+
+    <header class="top-header">
+
+      <div class="header-left">
+        <button id="menuToggle" class="menu-toggle"
+          aria-label="Open navigation">☰</button>
+
+        <div>
+          <small>PENTECOSTAL MISSIONARY CHURCH</small>
+          <h1 id="pageTitle">Executive Dashboard</h1>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <span id="connectionStatus">Checking connection...</span>
+        <span id="currentUser">Not signed in</span>
+        <button id="logoutButton">Sign out</button>
+      </div>
+
+    </header>
+
+    <!-- EXECUTIVE DASHBOARD -->
+    <section id="dashboardView" class="page-view">
+
+      <div class="welcome-banner">
+        <div>
+          <small>TOGETHER IN FAITH, SERVICE AND MISSION</small>
+          <h2>PMC Global Church Administration</h2>
+          <p>
+            Central administration, congregational coordination,
+            international mission and church development.
+          </p>
+          <p>
+            Headquarters: Kibaha, Pwani, Tanzania.
+          </p>
+        </div>
+
+        <div class="welcome-emblem">PMC</div>
+      </div>
+
+      <div class="dashboard-heading">
+        <h2>Executive Command Overview</h2>
+        <button id="refreshDashboard">↻ Refresh</button>
+      </div>
+
+      <div class="statistics-grid">
+
+        <article class="stat-card">
+          <span>Registered Members</span>
+          <strong id="totalMembers">—</strong>
+          <small>Verified database records</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Congregations</span>
+          <strong id="totalCongregations">—</strong>
+          <small>Registered church units</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Departments</span>
+          <strong id="totalDepartments">—</strong>
+          <small>Active records</small>
+        </article>
+
+        <article class="stat-card">
+          <span>International Partners</span>
+          <strong id="totalPartners">—</strong>
+          <small>Registered partnerships</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Donation Records</span>
+          <strong id="totalDonations">—</strong>
+          <small>Recorded contributions</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Book Inventory</span>
+          <strong id="totalBooks">—</strong>
+          <small>Recorded stock quantity</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Container Shipments</span>
+          <strong id="totalShipments">—</strong>
+          <small>Project shipment records</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Outreach Programmes</span>
+          <strong id="totalOutreach">—</strong>
+          <small>Registered activities</small>
+        </article>
+
+      </div>
+
+      <div class="content-panel">
+        <h2>Command Centre Activity</h2>
+        <div id="recentActivity">
+          No activity records are available yet.
+        </div>
+      </div>
+
+      <div class="content-panel">
+        <h2>System Integrity</h2>
+        <div id="systemHealth">
+          Database connection status will appear here.
+        </div>
+      </div>
+
     </section>
+
+    <!-- ALL MODULES LOAD INTO THIS WORKSPACE -->
+    <section id="moduleView" class="page-view hidden">
+
+      <div class="module-header">
+        <div>
+          <small id="moduleCategory">PMC ADMINISTRATION</small>
+          <h2 id="moduleTitle">Module</h2>
+          <p id="moduleDescription"></p>
+        </div>
+
+        <button id="addNewRecord">+ Add New Record</button>
+      </div>
+
+      <div class="module-toolbar">
+
+        <input type="search"
+          id="recordSearch"
+          placeholder="Search records...">
+
+        <select id="recordFilter">
+          <option value="">All records</option>
+          <option value="active">Active</option>
+          <option value="archived">Archived</option>
+        </select>
+
+        <button id="exportRecords">Export Records</button>
+
+      </div>
+
+      <div id="moduleStatistics"></div>
+
+      <div class="content-panel">
+
+        <div id="moduleFormContainer"></div>
+
+        <div class="table-container">
+          <table id="moduleTable">
+            <thead id="moduleTableHead"></thead>
+            <tbody id="moduleTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="empty-state hidden">
+          No records have been entered.
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- RECORD DETAILS -->
+    <section id="recordDetails" class="page-view hidden">
+      <button id="backToModule">← Back</button>
+      <div id="recordDetailsContent"></div>
+    </section>
+
+    <footer class="application-footer">
+      PMC CENTRAL COMMAND CENTRE V1.0
+      <br>
+      Pentecostal Missionary Church
+      <br>
+      Together in Faith, Service and Mission
+    </footer>
+
   </main>
 
-  <footer>
-    <span>PMC CENTRAL COMMAND CENTRE V1.0</span><br>
-    Pentecostal Missionary Church<br>
-    Together in Faith, Service and Mission
-  </footer>
+</div>
+
+<script src="/app.js"></script>
 
 </body>
-</html>
+                                          </html>
