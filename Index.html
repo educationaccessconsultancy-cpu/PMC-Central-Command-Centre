@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b35">
+  <title>PMC Central Command Centre</title>
+  <style>
+    :root {
+      --navy: #101b35;
+      --navy-light: #1b2b4c;
+      --gold: #d7b45a;
+      --white: #ffffff;
+      --muted: #aebbd0;
+      --background: #f2f4f8;
+      --border: #e1e5ed;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: #17233b;
+    }
+
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 22px 5%;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .emblem {
+      width: 58px;
+      height: 58px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(20px, 4vw, 30px);
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      color: var(--gold);
+      margin: 6px 0 0;
+      font-size: 13px;
+    }
+
+    .welcome {
+      background: var(--navy-light);
+      color: white;
+      padding: 30px 5%;
+    }
+
+    .welcome h2 {
+      margin: 0 0 10px;
+      font-size: 25px;
+    }
+
+    .welcome p {
+      margin: 5px 0;
+      color: var(--muted);
+    }
+
+    main {
+      width: 90%;
+      max-width: 1200px;
+      margin: 30px auto;
+    }
+
+    .section-heading {
+      color: var(--navy);
+      border-left: 4px solid var(--gold);
+      padding-left: 12px;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .module {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      min-height: 145px;
+      box-shadow: 0 3px 12px rgba(16, 27, 53, 0.05);
+    }
+
+    .module .symbol {
+      color: #a47c24;
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .module h3 {
+      color: var(--navy);
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+
+    .module p {
+      color: #657187;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .status {
+      margin-top: 28px;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .status strong { color: var(--navy); }
+
+    .status p {
+      color: #657187;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    footer {
+      margin-top: 40px;
+      background: var(--navy);
+      color: var(--muted);
+      text-align: center;
+      padding: 22px 10px;
+      font-size: 12px;
+    }
+
+    footer span { color: var(--gold); }
+
+    @media (max-width: 600px) {
+      header { padding: 18px 5%; }
+      .welcome { padding: 25px 5%; }
+      main { width: 92%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="emblem">PMC</div>
+      <div>
+        <h1>PMC CENTRAL COMMAND CENTRE</h1>
+        <p class="subtitle">Together in Faith, Service and Mission</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="welcome">
+    <h2>Church Administration & Mission Management</h2>
+    <p>Pentecostal Missionary Church</p>
+    <p>Headquarters: Kibaha, Pwani, Tanzania</p>
+  </section>
+
+  <main>
+    <h2 class="section-heading">Command Centre Modules</h2>
+
+    <div class="grid">
+      <article class="module">
+        <div class="symbol">✝</div>
+        <h3>Church Leadership</h3>
+        <p>Leadership structure, offices and administrative coordination.</p>
+      </article>
+
+      <article class="module">
+        <div class="symbol">◎</div>
+        <h3>Church Membership</h3>
+        <p>Member registration, records and membership administration.</p>
+      </article>
+
+      <article class="module">
+        <div class="symbol">⌂</div>
+        <h3>Church Branches</h3>
+        <p>Branch directory, locations and organisational oversight.</p>
+      </article>
+
+      <article class="module">
+        <div class="symbol">▣</div>
+        <h3>Departments</h3>
+        <p>Ministries, departments and service coordination.</p>
+      </article>
+
+      <article class="module">
+        <div class="symbol">◷</div>
+        <h3>Events & Programmes</h3>
+        <p>Church events, activities, schedules and mission programmes.</p>
+      </article>
+
+      <article class="module">
+        <div class="symbol">▤</div>
+        <h3>Finance & Resources</h3>
+        <p>Financial administration and resource management.</p>
+      </article>
+
+      <article class="module">
+        <div class="symbol">⌘</div>
+        <h3>Reports & Analytics</h3>
+        <p>Organisational reporting and operational performance.</p>
+      </article>
+
+      <article class="module">
+        <div class="symbol">⚙</div>
+        <h3>System Administration</h3>
+        <p>User access, roles, permissions and system configuration.</p>
+      </article>
+
+      <article class="module">
+        <div class="symbol">◈</div>
+        <h3>Audit & Accountability</h3>
+        <p>Activity records, accountability and administrative oversight.</p>
+      </article>
+    </div>
+
+    <section class="status">
+      <strong>Platform Development Status</strong>
+      <p>
+        PMC Central Command Centre V1.0 is being established.
+        This is the initial dashboard interface. Operational modules,
+        authentication, database connections and permissions will be
+        developed in subsequent stages.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span>PMC CENTRAL COMMAND CENTRE V1.0</span><br>
+    Pentecostal Missionary Church<br>
+    Together in Faith, Service and Mission
+  </footer>
+
+</body>
+</html>
